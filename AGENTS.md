@@ -28,12 +28,13 @@ Write editable LaTeX math that renders in both VS Code's built-in Markdown previ
 
 - Use `$...$` for inline math and `$$` on separate lines for display math, with blank lines around display blocks. Do not use `\(...\)` or `\[...\]` as math delimiters.
 - Use upright `\mathrm{}` for named functions and model operations, such as `\mathrm{softmax}`, `\mathrm{MLP}`, and `\mathrm{LN}`. Avoid `\operatorname` and `\DeclareMathOperator` as a repository compatibility convention. Standard built-in commands such as `\log`, `\exp`, and `\sin` may be used directly. Add explicit spacing where needed, for example `\mathrm{softmax}(X)` or `\mathrm{arg\,max}_{k}`; `\mathrm{}` controls the typeface but does not provide operator spacing automatically.
+- Avoid the negative thin-space command `\!` in formulas. In this repository, GitHub previews have displayed it as a literal exclamation mark even when VS Code rendered it correctly. Omit this cosmetic spacing command instead of escaping it again or replacing the formula with an image: write `\mathrm{LN}\left(\mathbf{X}\right)` rather than `\mathrm{LN}\!\left(\mathbf{X}\right)`, and likewise for `\sigma` and other functions. Removing `\!` does not change the mathematical meaning; do not remove genuine factorial notation such as `n!`.
 - Keep scalar variables in default mathematical italics, such as `$x$`, `$N$`, and `$d_h$`.
 - Use `\mathbf{}` for Latin-letter vectors, matrices, and tensors, such as `\mathbf{x}`, `\mathbf{X}`, and `\mathbf{E}`. Define tensor shapes and use the notation consistently. Do not assume `\mathbf{}` makes Greek letters bold; preserve clearly defined Greek notation rather than introducing custom macros.
 - Use `^\top` for transpose, for example `\mathbf{X}^\top`.
 - Use upright `\mathrm{d}` for differentials, for example `\int f(x)\,\mathrm{d}x`.
 - Use standard environments such as `aligned`, `cases`, and `bmatrix` inside display math when needed; break long equations into readable lines. Do not nest math delimiters or wrap rendered formulas in backticks.
-- Check delimiter pairing and preview changed formulas in both renderers when available. Passing `git diff --check` alone does not establish rendering compatibility; report any preview that could not be checked. Treat macro restrictions as renderer-dependent, not as universal LaTeX rules.
+- Check delimiter pairing, search changed notes for `\operatorname`, `\DeclareMathOperator`, and `\!`, and preview changed formulas in both renderers when available. If one formula exposes a compatibility issue, check the rest of the affected notes for the same pattern. Passing `git diff --check` alone does not establish rendering compatibility; report any preview that could not be checked. Treat macro restrictions as renderer-dependent, not as universal LaTeX rules.
 
 ## Development and Validation
 
