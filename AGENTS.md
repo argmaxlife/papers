@@ -22,6 +22,19 @@ Adapt the sections to the paper rather than filling them with generic summaries.
 
 Write notes in Markdown with descriptive headings, short paragraphs, and lists or tables when they make comparisons clearer. Explain technical terms on first use and preserve equations or notation only when they help explain the contribution. Write original summaries in your own words; quote sparingly and identify quoted material.
 
+## Math Formatting and Preview Compatibility
+
+Write editable LaTeX math that renders in both VS Code's built-in Markdown preview and GitHub Markdown. Do not replace formulas with images or depend on custom renderer settings, extensions, or macro definitions.
+
+- Use `$...$` for inline math and `$$` on separate lines for display math, with blank lines around display blocks. Do not use `\(...\)` or `\[...\]` as math delimiters.
+- Use upright `\mathrm{}` for named functions and model operations, such as `\mathrm{softmax}`, `\mathrm{MLP}`, and `\mathrm{LN}`. Avoid `\operatorname` and `\DeclareMathOperator` as a repository compatibility convention. Standard built-in commands such as `\log`, `\exp`, and `\sin` may be used directly. Add explicit spacing where needed, for example `\mathrm{softmax}(X)` or `\mathrm{arg\,max}_{k}`; `\mathrm{}` controls the typeface but does not provide operator spacing automatically.
+- Keep scalar variables in default mathematical italics, such as `$x$`, `$N$`, and `$d_h$`.
+- Use `\mathbf{}` for Latin-letter vectors, matrices, and tensors, such as `\mathbf{x}`, `\mathbf{X}`, and `\mathbf{E}`. Define tensor shapes and use the notation consistently. Do not assume `\mathbf{}` makes Greek letters bold; preserve clearly defined Greek notation rather than introducing custom macros.
+- Use `^\top` for transpose, for example `\mathbf{X}^\top`.
+- Use upright `\mathrm{d}` for differentials, for example `\int f(x)\,\mathrm{d}x`.
+- Use standard environments such as `aligned`, `cases`, and `bmatrix` inside display math when needed; break long equations into readable lines. Do not nest math delimiters or wrap rendered formulas in backticks.
+- Check delimiter pairing and preview changed formulas in both renderers when available. Passing `git diff --check` alone does not establish rendering compatibility; report any preview that could not be checked. Treat macro restrictions as renderer-dependent, not as universal LaTeX rules.
+
 ## Development and Validation
 
 There is no build system or automated test suite. Inspect the repository with `rg --files` and review Markdown changes with `git diff --check` and `git diff`. Before adding a note, verify its paper identity and source link, ensure there is not already a note for that paper, and check that relative links resolve. No separate test command is required.
